@@ -1,0 +1,21 @@
+{
+    "name":  "code-dual",
+    "version":  "1.0.0",
+    "description":  "",
+    "homepage":  "https://github.com/barath1970836-dot/code-dual#readme",
+    "bugs":  {
+                 "url":  "https://github.com/barath1970836-dot/code-dual/issues"
+             },
+    "repository":  {
+                       "type":  "git",
+                       "url":  "git+https://github.com/barath1970836-dot/code-dual.git"
+                   },
+    "license":  "ISC",
+    "author":  "",
+    "type":  "commonjs",
+    "main":  "server/src/server.js",
+    "scripts":  {
+                    "start":  "npm --prefix server start",
+                    "dev":  "npm --prefix server run dev"
+                }
+}

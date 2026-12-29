@@ -1,22 +1,20 @@
-import express from 'express';
-import cors from 'cors';
-import { config } from './config/env.js';
-import healthRoutes from './routes/health.routes.js';
-import { notFound, errorHandler } from './middleware/errorHandler.js';
-
+'use strict';
+const express = require('express');
+const cors = require('cors');
+const path = require('node:path');
+const { config } = require('./config/env');
+const healthRoutes = require('./routes/health.routes');
+const authRoutes = require('./routes/authRoutes');
+const { notFound, errorHandler } = require('./middleware/errorHandler');
 const app = express();
-
+app.set('view engine', 'ejs');
+app.set('views', path.join(__dirname, 'views'));
 app.use(cors({ origin: config.clientOrigin }));
 app.use(express.json());
-
+app.use(express.urlencoded({ extended: false }));
+app.get('/', (req, res) => res.redirect('/login'));
 app.use('/health', healthRoutes);
-
-// TEMPORARY: for testing the error format. Delete later.
-app.get('/boom', () => {
-  throw new Error('Test error');
-});
-
+app.use(authRoutes);
 app.use(notFound);
 app.use(errorHandler);
-
-export default app;
+module.exports = app;

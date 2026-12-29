@@ -1,9 +1,6 @@
-import './env.js';
-import { db } from '../prisma/db.ts';
-export { db };
-export async function pingDb() {
-  const plan = db.raw.sql`SELECT 1 AS ok`
-    .returnsRow({ ok: 'pg/int4@1' })
-    .build();
-  await db.query(plan);
-}
+'use strict';
+const { Pool } = require('pg');
+const { config } = require('./env');
+const db = new Pool({ connectionString: config.databaseUrl });
+async function pingDb() { await db.query('SELECT 1 AS ok'); }
+module.exports = { db, pingDb };
