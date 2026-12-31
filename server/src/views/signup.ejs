@@ -1,3 +1,4 @@
- <%- include('partials/header'); -%>
-
- <h1>sign up</h1>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title><%= title %></title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f6f8f5;color:#17221d;font-family:Inter,ui-sans-serif,system-ui,sans-serif}main{width:min(100% - 2rem,440px);margin:4rem auto;padding:2rem;border:1px solid #e3e9e2;border-radius:14px;background:#fff;box-shadow:0 12px 35px #17221d0b}h1{margin-top:0;letter-spacing:-.04em}form,label{display:grid;gap:.75rem}form{gap:1.1rem}input{width:100%;margin-top:.4rem;padding:.8rem;border:1px solid #cbd5cb;border-radius:7px;font:inherit}button{padding:.8rem;border:0;border-radius:7px;background:#17221d;color:#fff;font:inherit;font-weight:650;cursor:pointer}main a{color:#397728}.notice{padding:.75rem;border-radius:7px;background:#edf7e8}.error{padding:.75rem;border-radius:7px;background:#fff0ee;color:#9a2b20}</style></head>
+<body><%- include('partials/header') %><main><h1>Create an account</h1><% if (error) { %><p class="error" role="alert"><%= error %></p><% } %><form method="post" action="/signup"><label>Email <input type="email" name="email" autocomplete="email" required></label><label>Username <input type="text" name="username" autocomplete="username" required></label><label>Password <input type="password" name="password" autocomplete="new-password" minlength="8" required></label><button type="submit">Sign up</button></form><p>Already registered? <a href="/login">Log in</a></p></main></body></html>
